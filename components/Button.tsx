@@ -4,10 +4,11 @@ import { StyleSheet, Pressable, View, Text } from "react-native";
 type ButtonProps = {
   label: string;
   theme?: "primary";
+  onPress?: () => void;
 };
 
 
-export default function Button({ label, theme }: ButtonProps) {
+export default function Button({ label, theme, onPress }: ButtonProps) {
     if (theme === "primary") {
 
 
@@ -15,7 +16,7 @@ export default function Button({ label, theme }: ButtonProps) {
     <View style={styles.buttonContainer}>
         <Pressable 
         style={styles.button}
-        onPress={() => alert("You pressed a button")}
+        onPress={onPress}
         >
             <Text style={styles.buttonLabel}>{label}</Text>
         </Pressable>
@@ -25,7 +26,7 @@ export default function Button({ label, theme }: ButtonProps) {
     <View style={[styles.buttonContainer, {borderWidth: 1, borderColor: "#ffd33d",   borderRadius: 10,}]} >
         <Pressable 
         style={[styles.button, {backgroundColor: "#ffd33d", flexDirection: "row"}]}
-        onPress={() => alert("You pressed a button")}
+        onPress={onPress}
         >
             <FontAwesome name="picture-o" size={24} color="#25292e" style={styles.buttonIcon} />
             <Text style={styles.buttonLabel}>{label}</Text>
